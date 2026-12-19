@@ -1,7 +1,7 @@
-```yaml
+
 name: Build Windows Installer
 
-"on":
+on:
   workflow_dispatch:
   push:
     branches:
@@ -32,4 +32,3 @@ jobs:
           name: 50bb-charts-windows
           path: release/*.exe
           if-no-files-found: error
-```
