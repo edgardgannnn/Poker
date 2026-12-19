@@ -1,20 +1,15 @@
 ```yaml
-name: Build Electron Installers
+name: Build Windows Installer
 
-on:
+"on":
   workflow_dispatch:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -28,21 +23,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows installers
-        if: matrix.os == 'windows-latest'
+      - name: Build Windows installer
         run: npm run electron:build:win
 
-      - name: Build macOS installer
-        if: matrix.os == 'macos-latest'
-        run: npm run electron:build:mac
-
-      - name: Upload installers
+      - name: Upload EXE files
         uses: actions/upload-artifact@v4
         with:
-          name: 50bb-charts-${{ matrix.os }}
-          path: |
-            release/*.exe
-            release/*.dmg
-            release/*.zip
-            !release/*.blockmap
+          name: 50bb-charts-windows
+          path: release/*.exe
           if-no-files-found: error
+```
