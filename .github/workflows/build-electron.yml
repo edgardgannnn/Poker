@@ -1,36 +1,48 @@
+```yaml
+name: Build Electron Installers
 
-import { spawnSync } from 'node:child_process';
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
-const args = process.argv.slice(2);
-const viteBin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
 
-function run(command, commandArgs, extraEnv = {}) {
-  const result = spawnSync(command, commandArgs, {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-    env: { ...process.env, ...extraEnv },
-  });
+    runs-on: ${{ matrix.os }}
 
-  if (result.error) {
-    console.error('Failed to start command:', result.error);
-    process.exit(1);
-  }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  if (result.status !== 0) {
-    console.error('Command failed:', command, commandArgs);
-    process.exit(result.status ?? 1);
-  }
-}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-// Build the React application
-run(viteBin, ['vite', 'build'], {
-  ELECTRON_BUILD: 'true',
-});
+      - name: Install dependencies
+        run: npm install
 
-// Build Electron installer without publishing to GitHub
-run(viteBin, [
-  'electron-builder',
-  ...args,
-  '--publish',
-  'never',
-]);
+      - name: Build Windows installers
+        if: matrix.os == 'windows-latest'
+        run: npm run electron:build:win
+
+      - name: Build macOS installer
+        if: matrix.os == 'macos-latest'
+        run: npm run electron:build:mac
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: 50bb-charts-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+            !release/*.blockmap
+          if-no-files-found: error
