@@ -36,4 +36,6 @@ function run(script, scriptArgs, extraEnv = {}) {
 }
 
 run(viteCli, ['build'], { ELECTRON_BUILD: 'true' });
-run(electronBuilderCli, args);
+
+// Запрещаем автоматическую публикацию в GitHub Releases.
+run(electronBuilderCli, [...args, '--publish', 'never']);
