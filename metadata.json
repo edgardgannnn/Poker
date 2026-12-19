@@ -1,0 +1,6 @@
+{
+  "name": "CO vs 3bet Charts",
+  "description": "Настольное приложение для быстрого просмотра префлоп-чартов 50bb CO vs 3bet против BTN, SB и BB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

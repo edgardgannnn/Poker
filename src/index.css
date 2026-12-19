@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #eae6dc;
+  --color-surface: #f7f4ee;
+  --color-surface-elevated: #fcfbf7;
+  --color-surface-muted: #e1dcd0;
+  --color-line: #d3ccbe;
+  --color-line-subtle: #ded8cb;
+  --color-ink: #1b1c1e;
+  --color-ink-muted: #585c62;
+  --color-action-allin: #7a1208;
+  --color-action-allin-hover: #610d05;
+  --color-action-raise: #d95f02;
+  --color-action-raise-hover: #b84f00;
+  --color-action-call: #007a6d;
+  --color-action-fold: #64707d;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-action-call);
+    outline-offset: 2px;
+  }
+
+  /* Subtle scrollbars matching parchment aesthetic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #beb6a6;
+    border: 2px solid var(--color-surface-muted);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a39a89;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,45 @@
+name: Build Electron Installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows installers
+        if: matrix.os == 'windows-latest'
+        run: npm run electron:build:win
+
+      - name: Build macOS installer
+        if: matrix.os == 'macos-latest'
+        run: npm run electron:build:mac
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: 50bb-charts-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+            !release/*.blockmap
